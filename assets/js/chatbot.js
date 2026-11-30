@@ -24,9 +24,7 @@
   var rootMeta = document.querySelector('meta[name="site-root"]');
   // Absolute site root, so links saved in the chat history keep working on every page.
   var ROOT = new URL((rootMeta && rootMeta.getAttribute('content')) || './', document.baseURI).href;
-  var EMAIL = CONFIG.email || 'hello@maxbondtech.com';
-  var PHONE = CONFIG.phone || '+852 0000 0000';
-  var PHONE_HREF = CONFIG.phoneHref || PHONE.replace(/\s+/g, '');
+  var EMAIL = CONFIG.email || 'james@maxbondtech.com';
   var STORE_KEY = 'maxbond-chat-v2';
 
   var link = function (path, text) {
@@ -124,7 +122,6 @@
       reply:
         '<p>Happy to connect you with the team!</p>' +
         '<ul><li>Email: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></li>' +
-        '<li>Phone: <a href="tel:' + PHONE_HREF + '">' + PHONE + '</a></li>' +
         '<li>Or use our ' + CONTACT + ' — we reply within one business day.</li></ul>',
       chips: ['Where are you based?', 'What do you offer?'],
     },

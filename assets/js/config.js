@@ -1,19 +1,13 @@
 /**
- * Site configuration — edit these values before going live.
+ * Site configuration.
  * ---------------------------------------------------------------
- * Contact details also appear as plain text in the HTML pages.
- * Use your editor's "find & replace in all files" for:
- *   hello@maxbondtech.com
- *   +852 0000 0000   /   +85200000000
- *   Unit 0000, 00/F, Example Tower, Hong Kong
+ * The email address also appears as plain text in the HTML pages.
+ * To change it, use your editor's "find & replace in all files" for:
+ *   james@maxbondtech.com
  */
 window.MAXBOND_CONFIG = {
   company: 'Maxbond Technology',
-  email: 'hello@maxbondtech.com',
-  phone: '+852 0000 0000',
-  phoneHref: '+85200000000',
-  address: 'Unit 0000, 00/F, Example Tower, Hong Kong',
-  hours: 'Mon–Fri, 9:30am – 6:30pm HKT',
+  email: 'james@maxbondtech.com',
 
   /**
    * Contact form

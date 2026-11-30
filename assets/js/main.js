@@ -257,7 +257,7 @@
     };
 
     var mailtoFallback = function (d) {
-      var to = CONFIG.email || 'hello@maxbondtech.com';
+      var to = CONFIG.email || 'james@maxbondtech.com';
       var subject = 'Project enquiry — ' + (d.company || d.name);
       var body = [
         'Name: ' + d.name,
@@ -307,8 +307,8 @@
         showStatus(
           'success',
           'Your email app should open with your message ready to send. ' +
-            'If nothing happens, email us at <a href="mailto:' + (CONFIG.email || 'hello@maxbondtech.com') + '">' +
-            (CONFIG.email || 'hello@maxbondtech.com') + '</a>.'
+            'If nothing happens, email us at <a href="mailto:' + (CONFIG.email || 'james@maxbondtech.com') + '">' +
+            (CONFIG.email || 'james@maxbondtech.com') + '</a>.'
         );
         return;
       }
