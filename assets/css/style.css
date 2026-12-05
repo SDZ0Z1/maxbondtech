@@ -18,11 +18,24 @@
   --line: #e8e8e8;
   --line-2: #d6d6d6;
   --paper: #ffffff;
+  --surface: #ffffff;       /* cards, inputs, panels */
   --soft: #f6f6f4;
   --footer: #ececea;
   --lime: #ccff4d;
   --lime-deep: #a8e01a;
   --ascii-ink: var(--ink);  /* ASCII art characters */
+  --ascii-on-hl: #0a0a0a;   /* glyphs drawn on lime blocks */
+
+  --on-ink: #ffffff;        /* text on --ink backgrounds */
+  --on-lime: #0a0a0a;       /* text and marks on lime */
+  --ink-hover: #262626;
+  --line-strong: #0a0a0a;   /* hover borders */
+  --night: #0a0a0a;         /* chat headers (dark in both themes) */
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --danger: #c4281c;
+  --danger-bg: #fdecea;
+  --danger-line: #f1b8b2;
+  color-scheme: light;
   --ascii-hl: var(--lime);  /* ASCII art highlight blocks */
 
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -116,7 +129,7 @@ textarea {
 
 ::selection {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-lime);
 }
 
 .skip-link {
@@ -125,7 +138,7 @@ textarea {
   top: -100px;
   z-index: 200;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   padding: 10px 16px;
   border-radius: var(--radius);
   text-decoration: none;
@@ -199,7 +212,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--header-bg);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid transparent;
@@ -286,7 +299,7 @@ textarea {
   left: 50%;
   width: 320px;
   padding: 8px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: var(--shadow-lg);
@@ -338,6 +351,7 @@ textarea {
 .nav-menu a[aria-current="page"] strong {
   display: inline-block;
   background: var(--lime);
+  color: var(--on-lime);
   padding: 0 5px;
   margin-left: -5px;
   border-radius: 2px;
@@ -422,7 +436,7 @@ textarea {
     position: fixed;
     inset: var(--header-h) 0 0 0;
     z-index: 99;
-    background: #fff;
+    background: var(--paper);
     padding: 24px var(--gutter) 40px;
     overflow-y: auto;
     opacity: 0;
@@ -505,16 +519,16 @@ textarea {
 
 .btn-dark {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 
 .btn-dark:hover {
-  background: #262626;
+  background: var(--ink-hover);
 }
 
 .btn-lime {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-lime);
   border-color: rgba(10, 10, 10, 0.08);
   box-shadow: inset 0 -3px 0 rgba(10, 10, 10, 0.1), 0 1px 2px rgba(10, 10, 10, 0.06);
 }
@@ -524,12 +538,12 @@ textarea {
 }
 
 .btn-ghost {
-  background: #fff;
+  background: var(--surface);
   border-color: var(--line-2);
 }
 
 .btn-ghost:hover {
-  border-color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .btn-lg {
@@ -563,6 +577,7 @@ textarea {
   font-size: 0.9em;
   letter-spacing: -0.01em;
   background: var(--lime);
+  color: var(--on-lime);
   padding: 0.08em 0.35em;
   border-radius: 2px;
   -webkit-box-decoration-break: clone;
@@ -765,7 +780,7 @@ canvas.ascii {
   flex-direction: column;
   gap: 10px;
   padding: 24px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
@@ -775,7 +790,7 @@ canvas.ascii {
 
 a.card:hover,
 .card--hover:hover {
-  border-color: var(--ink);
+  border-color: var(--line-strong);
   box-shadow: var(--shadow);
   transform: translateY(-2px);
 }
@@ -836,7 +851,7 @@ a.card:hover,
   height: 212px;
   padding: 32px 8px 8px;
   border-bottom: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
 }
 
 .card-visual .card-index,
@@ -856,7 +871,7 @@ a.card:hover,
 .card-visual .card-tag {
   right: 12px;
   padding: 2px 8px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 3px;
 }
@@ -946,7 +961,7 @@ a.card:hover,
   gap: 8px;
   height: 42px;
   padding: 0 16px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
   font-size: 15.5px;
@@ -961,13 +976,13 @@ a.card:hover,
 }
 
 .tab:hover {
-  border-color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .tab[aria-selected="true"] {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 
 .tab[aria-selected="true"] img {
@@ -1027,7 +1042,7 @@ a.card:hover,
   padding: 24px 22px 26px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
 }
 
 .step-num {
@@ -1144,7 +1159,7 @@ a.card:hover,
   width: 16px;
   height: 16px;
   background: var(--lime);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-lime);
   border-radius: 2px;
 }
 
@@ -1155,8 +1170,8 @@ a.card:hover,
   top: calc(0.32em + 3px);
   width: 5px;
   height: 8px;
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
+  border-right: 2px solid var(--on-lime);
+  border-bottom: 2px solid var(--on-lime);
   transform: rotate(45deg);
 }
 
@@ -1175,7 +1190,7 @@ a.card:hover,
 }
 
 .chat-mock {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
@@ -1190,7 +1205,7 @@ a.card:hover,
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
-  background: var(--ink);
+  background: var(--night);
   color: #fff;
 }
 
@@ -1259,7 +1274,7 @@ a.card:hover,
 .bubble.user {
   align-self: flex-end;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   border-bottom-right-radius: 4px;
 }
 
@@ -1317,7 +1332,7 @@ a.card:hover,
   display: flex;
   flex-direction: column;
   padding: 30px 28px 28px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   position: relative;
@@ -1335,6 +1350,7 @@ a.card:hover,
   font-family: var(--font-mono);
   font-size: 12px;
   background: var(--lime);
+  color: var(--on-lime);
   border: 1.5px solid var(--ink);
   padding: 3px 10px;
   border-radius: 3px;
@@ -1450,7 +1466,7 @@ a.card:hover,
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
 }
 
 .quote-card .stars {
@@ -1489,7 +1505,7 @@ a.card:hover,
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 14px;
-  background: var(--ink);
+  background: var(--night);
   color: var(--lime);
   border-radius: 6px;
 }
@@ -1557,10 +1573,10 @@ a.card:hover,
   max-width: 760px;
   margin-inline: auto;
   padding: clamp(28px, 5vw, 56px);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
-  box-shadow: 0 1px 0 var(--line), 0 6px 0 -3px #fff, 0 6px 0 -2px var(--line), var(--shadow);
+  box-shadow: 0 1px 0 var(--line), 0 6px 0 -3px var(--surface), 0 6px 0 -2px var(--line), var(--shadow);
   font-family: var(--font-mono);
   font-size: 15px;
   line-height: 1.65;
@@ -1634,6 +1650,7 @@ a.card:hover,
 .letter details[open] summary::after {
   content: "–";
   background: var(--lime);
+  color: var(--on-lime);
 }
 
 .letter summary:hover {
@@ -1823,6 +1840,7 @@ a.card:hover,
   font-family: var(--font-mono);
   font-size: 12px;
   background: var(--lime);
+  color: var(--on-lime);
   padding: 2px 8px;
   border-radius: 2px;
   margin-bottom: 6px;
@@ -1892,7 +1910,7 @@ a.card:hover,
   gap: 12px;
   height: 58px;
   padding: 0 22px 0 18px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
   font-family: var(--font-mono);
@@ -1910,7 +1928,7 @@ a.card:hover,
 }
 
 .tool:hover {
-  border-color: var(--ink);
+  border-color: var(--line-strong);
   box-shadow: var(--shadow);
   transform: translateY(-2px);
 }
@@ -2023,7 +2041,7 @@ a.card:hover,
   padding: clamp(24px, 4vw, 44px);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--surface);
   box-shadow: var(--shadow);
   position: relative;
 }
@@ -2067,7 +2085,7 @@ a.card:hover,
   padding: 0 14px;
   border: 1px solid var(--line-2);
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
   font-size: 16px;
   transition: border-color 0.15s, box-shadow 0.15s;
   appearance: none;
@@ -2100,14 +2118,14 @@ a.card:hover,
 
 .field.has-error input,
 .field.has-error textarea {
-  border-color: #c4281c;
+  border-color: var(--danger);
 }
 
 .field .error {
   display: none;
   margin-top: 6px;
   font-size: 13px;
-  color: #c4281c;
+  color: var(--danger);
 }
 
 .field.has-error .error {
@@ -2160,13 +2178,13 @@ fieldset.field {
 }
 
 .choice-chips span:hover {
-  border-color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .choice-chips input:checked + span {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 
 .choice-chips input:focus-visible + span {
@@ -2208,12 +2226,13 @@ fieldset.field {
 
 .form-status.is-success {
   background: var(--lime);
-  border: 1.5px solid var(--ink);
+  color: var(--on-lime);
+  border: 1.5px solid var(--on-lime);
 }
 
 .form-status.is-error {
-  background: #fdecea;
-  border: 1px solid #f1b8b2;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-line);
 }
 
 .form-success {
@@ -2340,6 +2359,95 @@ fieldset.field {
   margin-bottom: 32px;
 }
 
+/* Dark theme ----------------------------------------------------------------
+   Inspired by midday.ai: near-black canvas, hairline borders, muted greys.
+   Activated by <html data-theme="dark"> (system preference or the toggle). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #fafafa;
+  --ink-2: #c8c8c8;
+  --muted: #878787;
+  --line: #262626;
+  --line-2: #333333;
+  --line-strong: #5e5e5e;
+  --paper: #0c0c0c;
+  --surface: #111111;
+  --soft: #161616;
+  --footer: #080808;
+  --on-ink: #0a0a0a;
+  --ink-hover: #e0e0e0;
+  --night: #000000;
+  --header-bg: rgba(12, 12, 12, 0.85);
+  --danger: #ff7b6e;
+  --danger-bg: #2a1210;
+  --danger-line: #5c2620;
+  --shadow-sm: none;
+  --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="dark"] .site-footer {
+  border-top: 1px solid var(--line);
+}
+
+[data-theme="dark"] .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fafafa' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .tool img {
+  filter: brightness(0) invert(1);
+  opacity: 0.75;
+}
+
+[data-theme="dark"] .tool:hover img {
+  opacity: 1;
+}
+
+[data-theme="dark"] .quote-card .initials,
+[data-theme="dark"] .cb-head,
+[data-theme="dark"] .chat-mock-head {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+/* Images with a light and a dark version */
+:root:not([data-theme="dark"]) .theme-dark,
+[data-theme="dark"] .theme-light {
+  display: none !important;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--line-strong);
+  background: var(--soft);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle .i-sun,
+[data-theme="dark"] .theme-toggle .i-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .i-sun {
+  display: block;
+}
+
 /* 16. Chat widget ---------------------------------------------------------- */
 .cb-launcher {
   position: fixed;
@@ -2351,21 +2459,21 @@ fieldset.field {
   display: grid;
   place-items: center;
   background: var(--lime);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-lime);
   border-radius: 16px;
-  box-shadow: 0 3px 0 var(--ink), 0 16px 32px -14px rgba(10, 10, 10, 0.35);
+  box-shadow: 0 3px 0 var(--on-lime), 0 16px 32px -14px rgba(10, 10, 10, 0.35);
   cursor: pointer;
   transition: transform 0.2s var(--ease), box-shadow 0.2s;
 }
 
 .cb-launcher:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--ink), 0 20px 36px -14px rgba(10, 10, 10, 0.4);
+  box-shadow: 0 5px 0 var(--on-lime), 0 20px 36px -14px rgba(10, 10, 10, 0.4);
 }
 
 .cb-launcher:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink), 0 8px 20px -12px rgba(10, 10, 10, 0.35);
+  box-shadow: 0 1px 0 var(--on-lime), 0 8px 20px -12px rgba(10, 10, 10, 0.35);
 }
 
 .cb-launcher img {
@@ -2397,7 +2505,7 @@ fieldset.field {
   gap: 10px;
   max-width: 260px;
   padding: 10px 12px 10px 16px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: var(--shadow-lg);
@@ -2440,7 +2548,7 @@ fieldset.field {
   height: min(620px, calc(100vh - 130px));
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line-2);
   border-radius: 16px;
   box-shadow: var(--shadow-lg);
@@ -2463,7 +2571,7 @@ fieldset.field {
   align-items: center;
   gap: 12px;
   padding: 14px 14px 14px 16px;
-  background: var(--ink);
+  background: var(--night);
   color: #fff;
 }
 
@@ -2486,7 +2594,7 @@ fieldset.field {
   font-size: 10px;
   letter-spacing: 0.06em;
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-lime);
   padding: 2px 6px;
   border-radius: 2px;
 }
@@ -2569,14 +2677,14 @@ fieldset.field {
   padding: 0 12px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   font-size: 13.5px;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
 
 .cb-chips button:hover {
-  border-color: var(--ink);
+  border-color: var(--line-strong);
   background: var(--soft);
 }
 
@@ -2590,6 +2698,7 @@ fieldset.field {
 .cb-form input {
   flex: 1;
   min-width: 0;
+  background: var(--surface);
   height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line-2);
@@ -2609,7 +2718,7 @@ fieldset.field {
   flex: none;
   display: grid;
   place-items: center;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--on-lime);
   border-radius: 10px;
   background: var(--lime);
   cursor: pointer;

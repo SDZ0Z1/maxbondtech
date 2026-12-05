@@ -147,7 +147,13 @@ DNS 配好之后再做（否则 github.io 地址会跳转到还打不开的域�
 ## 修改设计
 
 - **颜色、字体、间距**：`assets/css/style.css` 顶部的 `:root` 变量。
-- **缓存版本号**：所有页面引用 CSS / JS 时都带着 `?v=20261110d` 这样的版本号。每次修改 CSS 或 JS 后，要把 7 个 HTML 里的版本号一起改成新的（全局查找替换即可），否则访客的浏览器可能继续用旧文件，出现排版错乱。
+- **深色模式**：参考 midday.ai，使用近黑背景、细灰边框和灰色次要文字，荧光绿保持不变。
+  - 默认跟随访客系统的深浅色设置；右上角的月亮 / 太阳按钮可以手动切换，选择会存在浏览器里（`localStorage` 的 `maxbond-theme`）。
+  - 主题由 `<html data-theme="light|dark">` 控制：`<head>` 里的一小段脚本在页面显示前就设好，所以不会先闪一下白屏。
+  - 深色配色在 `style.css` 的 `:root[data-theme="dark"]` 里。改颜色时请用变量（`--surface`、`--on-ink`、`--on-lime` 等），不要写死 `#fff`。
+  - logo、CTA 方块和小像素图标各有一个深色版本（`logo-dark.svg`、`mark-dark.svg`、`img/icons-dark/`，由 `tools/pixel-art.mjs` 生成）。HTML 里用 `theme-light` / `theme-dark` 两个 class 成对放置，CSS 会自动只显示当前主题那一个。
+  - ASCII 字符画和 ASCII 图标切换主题时会自动换色（深色下是白色字符 + 荧光绿色块）。
+- **缓存版本号**：所有页面引用 CSS / JS 时都带着 `?v=20261130b` 这样的版本号。每次修改 CSS 或 JS 后，要把 7 个 HTML 里的版本号一起改成新的（全局查找替换即可），否则访客的浏览器可能继续用旧文件，出现排版错乱。
 - **页头 / 页脚**：每个 HTML 页面各有一份（纯静态，利于 SEO），修改时记得 7 个页面一起改（`index.html`、`contact.html`、`404.html`、`services/*.html`）。
 - **ASCII 字符画**（Hero、服务卡片、服务页头图）：由 `assets/js/ascii.js` 在浏览器里用 Canvas 实时绘制。
   - 颜色：`style.css` 里的 `--ascii-ink`（字符颜色，黑色）和 `--ascii-hl`（高亮色块，荧光绿）。荧光绿字符直接放在白底上几乎看不见，所以用的是"黑字符 + 荧光绿色块"的双色画法，和网站里 `delivered on time` 这类荧光笔高亮是同一种做法。

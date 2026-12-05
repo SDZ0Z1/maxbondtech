@@ -6,6 +6,56 @@
   var CONFIG = window.MAXBOND_CONFIG || {};
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Theme: light / dark --------------------------------------------------
+     The inline script in <head> already set data-theme (saved choice or
+     system preference) before first paint; this wires up the toggle.     */
+  var THEME_KEY = 'maxbond-theme';
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var applyTheme = function (theme, save) {
+    doc.setAttribute('data-theme', theme);
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-pressed', String(theme === 'dark'));
+    });
+    if (save) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (err) {
+        /* storage unavailable — theme still applies for this page */
+      }
+    }
+    var evt;
+    try {
+      evt = new CustomEvent('maxbond:theme', { detail: theme });
+    } catch (err) {
+      evt = document.createEvent('CustomEvent');
+      evt.initCustomEvent('maxbond:theme', false, false, theme);
+    }
+    document.dispatchEvent(evt);
+  };
+  applyTheme(doc.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    });
+  });
+  // Follow the system setting until the visitor picks a theme themselves.
+  if (window.matchMedia) {
+    var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemChange = function (e) {
+      var saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch (err) {
+        /* ignore */
+      }
+      if (saved !== 'light' && saved !== 'dark') applyTheme(e.matches ? 'dark' : 'light', false);
+    };
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemChange);
+    else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
+  }
+
   /* Header: border on scroll ------------------------------------------- */
   var header = document.querySelector('.site-header');
   if (header) {

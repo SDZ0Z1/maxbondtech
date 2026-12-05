@@ -617,10 +617,15 @@
     this.jit = new Float32Array(n);
     if (s.dynamic) s.setup(this);
 
+    this.readColors();
+    return true;
+  };
+
+  Art.prototype.readColors = function () {
     var cs = getComputedStyle(this.canvas);
     this.ink = cs.getPropertyValue('--ascii-ink').trim() || '#0a0a0a';
     this.hl = cs.getPropertyValue('--ascii-hl').trim() || '#ccff4d';
-    return true;
+    this.onHl = cs.getPropertyValue('--ascii-on-hl').trim() || '#0a0a0a';
   };
 
   Art.prototype.draw = function (t, animate) {
@@ -707,7 +712,7 @@
           setFill(hlc);
           ctx.globalAlpha = 1;
           ctx.fillRect(px + 0.4, py + 0.4, cw - 0.8, chh - 0.8);
-          setFill(ink);
+          setFill(this.onHl);
           ctx.globalAlpha = 0.88;
         } else {
           setFill(ink);
@@ -828,6 +833,15 @@
     },
   };
 
+  // Theme switched (light/dark): pick up the new colours.
+  document.addEventListener('maxbond:theme', function () {
+    arts.forEach(function (a) {
+      if (!a.dens) return;
+      a.readColors();
+      if (reduceMotion || !a.visible) a.draw(0, false);
+    });
+  });
+
   // Redraw once web fonts are in (static mode only; animated mode redraws anyway).
   if (document.fonts && document.fonts.ready && reduceMotion) {
     document.fonts.ready.then(function () {
@@ -856,9 +870,16 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var INK = ['0', '0', '1', '0', '0', '1'];
-  var root = getComputedStyle(document.documentElement);
-  var inkColor = root.getPropertyValue('--ascii-ink').trim() || '#0a0a0a';
-  var hlColor = root.getPropertyValue('--ascii-hl').trim() || '#ccff4d';
+  var inkColor;
+  var hlColor;
+  var onHlColor;
+  function readColors() {
+    var root = getComputedStyle(document.documentElement);
+    inkColor = root.getPropertyValue('--ascii-ink').trim() || '#0a0a0a';
+    hlColor = root.getPropertyValue('--ascii-hl').trim() || '#ccff4d';
+    onHlColor = root.getPropertyValue('--ascii-on-hl').trim() || '#0a0a0a';
+  }
+  readColors();
 
   function rng(seed) {
     return function () {
@@ -904,7 +925,7 @@
           ctx.globalAlpha = 1;
           ctx.fillStyle = hlColor;
           ctx.fillRect(ox + x * cell + 0.3, oy + y * cell + 0.3, cell - 0.6, cell - 0.6);
-          ctx.fillStyle = inkColor;
+          ctx.fillStyle = onHlColor;
           ctx.globalAlpha = 0.5;
           ctx.fillText(r < 0.5 ? '+' : ':', cx, cy);
         } else if (p === '#') {
@@ -948,6 +969,10 @@
   }
   drawAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+  document.addEventListener('maxbond:theme', function () {
+    readColors();
+    drawAll();
+  });
 
   // Redraw when an icon changes size or becomes visible (e.g. a tab panel).
   if ('ResizeObserver' in window) {

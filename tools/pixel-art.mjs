@@ -23,8 +23,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const IMG = join(ROOT, 'assets', 'img');
 const ICONS = join(IMG, 'icons');
+const ICONS_DARK = join(IMG, 'icons-dark');
 
 const COLORS = { '#': '#0a0a0a', '+': '#ccff4d', w: '#ffffff', g: '#d9d9d9' };
+// Dark-mode variants: light outlines, dark fills, same lime.
+const DARK = { '#': '#fafafa', '+': '#ccff4d', w: '#161616', g: '#3a3a3a' };
 
 /* ------------------------------------------------------------ */
 /* Helpers                                                       */
@@ -43,7 +46,7 @@ function check(name, rows, w, h) {
 }
 
 /** Merge horizontal runs of the same colour into single <rect>s. */
-function rowRects(row, y, x0 = 0, y0 = 0) {
+function rowRects(row, y, x0 = 0, y0 = 0, pal = COLORS) {
   let out = '';
   let x = 0;
   while (x < row.length) {
@@ -54,7 +57,7 @@ function rowRects(row, y, x0 = 0, y0 = 0) {
     }
     let len = 1;
     while (x + len < row.length && row[x + len] === ch) len++;
-    const fill = COLORS[ch];
+    const fill = pal[ch];
     if (!fill) throw new Error(`Unknown pixel "${ch}"`);
     // Height 1.06 overlaps the next row slightly, hiding hairline seams when
     // the SVG is scaled to a non-integer size.
@@ -64,7 +67,7 @@ function rowRects(row, y, x0 = 0, y0 = 0) {
   return out;
 }
 
-const rectsFor = (rows, x0 = 0, y0 = 0) => rows.map((r, y) => rowRects(r, y, x0, y0)).join('');
+const rectsFor = (rows, x0 = 0, y0 = 0, pal = COLORS) => rows.map((r, y) => rowRects(r, y, x0, y0, pal)).join('');
 
 const svg = (w, h, body, extra = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" shape-rendering="crispEdges"${extra}>${body}</svg>\n`;
@@ -594,11 +597,13 @@ const ICON_ART = {
 /* Write files                                                   */
 /* ------------------------------------------------------------ */
 mkdirSync(ICONS, { recursive: true });
+mkdirSync(ICONS_DARK, { recursive: true });
 
 // Mark
 const markRows = parse(MARK);
 check('mark', markRows, 10, 10);
 writeFileSync(join(IMG, 'mark.svg'), svg(10, 10, rectsFor(markRows)));
+writeFileSync(join(IMG, 'mark-dark.svg'), svg(10, 10, rectsFor(markRows, 0, 0, DARK)));
 
 // Logo = mark + wordmark
 const wm = word('MAXBOND');
@@ -609,6 +614,16 @@ writeFileSync(
     LOGO_W,
     10,
     rectsFor(markRows) + `<g transform="translate(14 1.5)">${rectsFor(wm.rows)}</g>`,
+    ' role="img" aria-label="Maxbond"',
+  ),
+);
+
+writeFileSync(
+  join(IMG, 'logo-dark.svg'),
+  svg(
+    LOGO_W,
+    10,
+    rectsFor(markRows, 0, 0, DARK) + `<g transform="translate(14 1.5)">${rectsFor(wm.rows, 0, 0, DARK)}</g>`,
     ' role="img" aria-label="Maxbond"',
   ),
 );
@@ -628,6 +643,7 @@ for (const [name, art] of Object.entries(ICON_ART)) {
   const rows = parse(art);
   check(name, rows, 12, 12);
   writeFileSync(join(ICONS, `${name}.svg`), svg(12, 12, rectsFor(rows)));
+  writeFileSync(join(ICONS_DARK, `${name}.svg`), svg(12, 12, rectsFor(rows, 0, 0, DARK)));
 }
 
 // Pixel maps for the ASCII icon renderer (assets/js/ascii.js)
